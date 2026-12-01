@@ -79,11 +79,11 @@ A second table, `daily_awd_water_balance.csv`, holds the day-by-day detail behin
 
 ```
                  ┌───────────────┐
- NASA POWER ───► │    EXTRACT    │ ──► data/raw/  (Bronze: untouched daily CSVs)
+ NASA POWER ───► │    EXTRACT    │ ──► data/raw/  (daily CSVs)
  daily API       └──────┬────────┘
                         ▼
                  ┌───────────────┐
-                 │   TRANSFORM   │  clean, flag anomalies, estimate ET₀/ETc,
+                 │   TRANSFORM   │  clean, flag anomalies, estimate ET0/ETc,
                  │               │  simulate daily water depth, count dry spells
                  └──────┬────────┘
                         ▼
@@ -158,7 +158,7 @@ Baseline continuously flooded rice is assumed at about 1.30 kg CH₄/ha/day, whi
 AWD-Feasibility-Carbon-Emissions-MRV-ETL-Pipeline/
 ├── config/                       # Farm / location metadata
 ├── data/
-│   ├── raw/                      # Bronze: raw NASA POWER CSVs, one per farm and date range
+│   ├── raw/                      # raw NASA POWER CSVs, one per farm and date range
 │   └── processed/
 │       ├── daily_awd_water_balance.csv     # Daily water depth and flags
 │       ├── annual_awd_carbon_summary.csv   # Seasonal feasibility summary
@@ -203,8 +203,8 @@ Each location needs an ID, coordinates, a soil type (`clay`, `loam`, or `sandy`)
 
 ```python
 FARMS = [
-    {"farm_id": "BIHAR_PATNA_01", "lat": 25.5941, "lon": 85.1376, "soil": "clay", "months": (7, 8, 9, 10)},
-    {"farm_id": "BIHAR_GAYA_02",  "lat": 24.7914, "lon": 85.0002, "soil": "loam", "months": (7, 8, 9, 10)},
+    {"farm_id": "FARM_01", "lat": 25.5941, "lon": 85.1376, "soil": "clay", "months": (7, 8, 9, 10)},
+    {"farm_id": "FARM_02",  "lat": 24.7914, "lon": 85.0002, "soil": "loam", "months": (7, 8, 9, 10)},
 ]
 ```
 
